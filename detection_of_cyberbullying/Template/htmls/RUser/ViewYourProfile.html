@@ -1,0 +1,88 @@
+```html
+{% extends 'RUser/design.html' %}
+{% block userblock %}
+
+<link href="https://fonts.googleapis.com/css?family=Righteous" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Fredoka+One" rel="stylesheet">
+
+<style>
+	.container-fluid {
+		padding: 40px;
+	}
+
+	.profile-card {
+		background-color: rgb(34, 76, 112);
+		width: 60%;
+		margin: auto;
+		padding: 30px;
+		border-radius: 10px;
+		box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+		color: white;
+	}
+
+	.profile-card:hover {
+		box-shadow: 0px 8px 20px white;
+		transition: 0.3s;
+	}
+
+	.title {
+		font-family: 'Fredoka One', cursive;
+		text-align: center;
+		margin-bottom: 25px;
+	}
+
+	.profile-item {
+		background: white;
+		color: rgb(34, 76, 112);
+		padding: 10px;
+		margin-bottom: 10px;
+		border-radius: 6px;
+		font-weight: bold;
+	}
+
+	.label {
+		color: rgb(34, 76, 112);
+		font-weight: bold;
+	}
+</style>
+
+<div class="container-fluid">
+
+	<div class="profile-card">
+
+		<h3 class="title">Your Profile Details</h3>
+
+		<div class="profile-item">
+			<span class="label">USER NAME :</span> {{object.username}}
+		</div>
+
+		<div class="profile-item">
+			<span class="label">EMAIL :</span> {{object.email}}
+		</div>
+
+		<div class="profile-item">
+			<span class="label">PASSWORD :</span> {{object.password}}
+		</div>
+
+		<div class="profile-item">
+			<span class="label">MOBILE NO :</span> {{object.phoneno}}
+		</div>
+
+		<div class="profile-item">
+			<span class="label">COUNTRY :</span> {{object.country}}
+		</div>
+
+		<div class="profile-item">
+			<span class="label">STATE :</span> {{object.state}}
+		</div>
+
+		<div class="profile-item">
+			<span class="label">CITY :</span> {{object.city}}
+		</div>
+
+	</div>
+
+</div>
+
+{% endblock %}
+```

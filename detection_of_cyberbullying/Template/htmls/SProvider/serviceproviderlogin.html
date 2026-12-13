@@ -1,0 +1,128 @@
+```html
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+	<title>Login</title>
+
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<link href="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet">
+
+	<link href="https://fonts.googleapis.com/css?family=Lobster" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css?family=Righteous" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css?family=Fredoka+One" rel="stylesheet">
+
+	<style>
+		body {
+			background:url("{% static 'bg.jpg' %}");
+			background-size: cover;
+		}
+
+		.container-fluid {
+			padding: 40px;
+		}
+
+		#title {
+			font-family: 'Fredoka One', cursive;
+			color: white;
+			background-color: rgb(34, 76, 112);
+			padding: 10px;
+		}
+
+		.style5 {
+			font-family: 'Righteous', cursive;
+			color: white;
+			font-size: 26px;
+			text-align: center;
+		}
+
+		.style6 {
+			background-color: rgb(34, 76, 112);
+			width: 60%;
+			margin: auto;
+			padding: 25px;
+			box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+			border-radius: 10px;
+		}
+
+		.style6:hover {
+			box-shadow: 0px 8px 20px white;
+			transition: 0.3s;
+		}
+
+		.form-control {
+			margin-bottom: 12px;
+		}
+
+		img {
+			width: 120px;
+		}
+
+		.text-muted {
+			background-color: aliceblue;
+		}
+	</style>
+
+</head>
+
+<body>
+
+	<div class="container-fluid">
+
+		<h2 class="text-center" id="title">
+			Towards Multi Model Approach for Identification and Detection of Cyberbullying in Social Networks
+		</h2>
+
+		<p class="text-center">
+			<small class="text-muted">
+				Cyberbullying, Hate speech, Personal attacks, Machine learning, Feature extraction, Twitter, Wikipedia
+			</small>
+		</p>
+
+		<hr>
+
+		<div class="row">
+			<div class="col-md-6 offset-md-3">
+
+				<form method="POST">
+					{% csrf_token %}
+
+					<fieldset class="style6">
+
+						<div class="text-center mb-2">
+							<img src="{% static 'login.jpg' %}">
+						</div>
+
+						<p class="style5">Service Provider Login</p>
+
+						<input type="text" name="username" class="form-control" placeholder="User Name" required>
+
+						<input type="password" name="password" class="form-control" placeholder="Password" required>
+
+						<div class="text-center mt-2">
+							<input type="submit" name="submit1" class="btn btn-primary btn-md" value="LOGIN">
+						</div>
+
+						<div class="text-center mt-3">
+							<a href="{% url 'login' %}" class="btn btn-success btn-md">
+								USER LOGIN
+							</a>
+						</div>
+
+					</fieldset>
+
+				</form>
+
+			</div>
+		</div>
+
+	</div>
+
+</body>
+
+</html>
+```

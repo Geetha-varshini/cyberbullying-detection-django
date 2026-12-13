@@ -1,0 +1,138 @@
+```html
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<title>Register Your Details</title>
+
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<link href="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet">
+
+	<link href="https://fonts.googleapis.com/css?family=Lobster" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css?family=Righteous" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css?family=Fredoka+One" rel="stylesheet">
+
+	<style>
+		body {
+			background:url("{% static 'bg.jpg' %}");
+			background-size: cover;
+		}
+
+		.container-fluid {
+			padding: 30px;
+		}
+
+		#title {
+			font-family: 'Fredoka One', cursive;
+			color: white;
+			background-color: rgb(34, 76, 112);
+			padding: 10px;
+		}
+
+		.style4 {
+			background-color: rgb(244, 245, 247);
+			font-weight: bold;
+		}
+
+		.style5 {
+			font-family: 'Righteous', cursive;
+			color: white;
+			font-size: 26px;
+			text-align: center;
+		}
+
+		.style6 {
+			background-color: rgb(34, 76, 112);
+			width: 60%;
+			margin: auto;
+			padding: 20px 30px;
+			box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+			border-radius: 10px;
+		}
+
+		.style6:hover {
+			box-shadow: 0px 8px 20px white;
+			transition: 0.3s;
+		}
+
+		.form-control {
+			margin-bottom: 10px;
+			height: 38px;
+		}
+
+		img {
+			width: 100px;
+		}
+	</style>
+
+</head>
+
+<body>
+
+	<div class="container-fluid">
+
+		<h2 class="text-center" id="title">
+			Towards Multi Model Approach for Identification and Detection of Cyberbullying in Social Networks
+		</h2>
+
+		<p class="text-center">
+			<span class="style4">
+				<small class="text-muted">
+					Cyberbullying, Hate speech, Personal attacks, Machine learning, Feature extraction, Twitter,
+					Wikipedia
+				</small>
+			</span>
+		</p>
+
+		<hr>
+
+		<div class="row">
+			<div class="col-md-6 offset-md-3">
+
+				<form method="POST">
+					{% csrf_token %}
+
+					<fieldset class="style6">
+
+						<p class="style5">Register</p>
+
+						<div class="text-center mb-2">
+						</div>
+
+						<input type="text" name="username" class="form-control" placeholder="User Name" required>
+
+						<input type="email" name="email" class="form-control" placeholder="Email Address" required>
+
+						<input type="password" name="password" class="form-control" placeholder="Password" required>
+
+						<input type="number" name="phoneno" class="form-control" placeholder="Mobile Number" required>
+
+						<input type="text" name="country" class="form-control" placeholder="Country" required>
+
+						<input type="text" name="state" class="form-control" placeholder="State" required>
+
+						<input type="text" name="city" class="form-control" placeholder="City" required>
+
+						<div class="text-center mt-2">
+							<input type="submit" class="btn btn-primary btn-md" name="submit" value="SIGN UP">
+						</div>
+
+						<div class="text-center mt-2">
+							<a href="{% url 'login' %}" class="btn btn-success btn-md">USER LOGIN</a>
+						</div>
+
+					</fieldset>
+
+				</form>
+
+			</div>
+		</div>
+
+	</div>
+
+</body>
+
+</html>

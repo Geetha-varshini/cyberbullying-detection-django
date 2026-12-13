@@ -1,0 +1,125 @@
+{% extends 'SProvider/design1.html' %}
+{% block researchblock %}
+
+<link rel="icon" href="images/icon.png" type="image/x-icon" />
+
+<link href="https://fonts.googleapis.com/css?family=Lobster" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Righteous" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Fredoka+One" rel="stylesheet">
+
+
+
+<style>
+	body {
+		background-color: #000000;
+	}
+
+	.container-fluid {
+		padding: 50px;
+	}
+
+	.container {
+		background-color: #c4e1f5;
+		padding: 50px;
+	}
+
+	.text-uppercase {
+		font-family: 'Righteous', cursive;
+		text-align: center;
+		font-size: 22px;
+		color: white;
+	}
+
+	/* Scrollable table container */
+	.viewclients {
+		max-height: 400px;
+		overflow-y: auto;
+		overflow-x: auto;
+		border: 1px solid #ccc;
+	}
+
+	/* Table style */
+	.viewclients table {
+		width: 100%;
+		border-collapse: collapse;
+	}
+
+	.viewclients th {
+		background-color: rgb(34, 76, 112);
+		color: yellow;
+		padding: 12px;
+		text-align: center;
+		position: sticky;
+		top: 0;
+	}
+
+	.viewclients td {
+		background-color: #f5f5f5;
+		color: black;
+		padding: 10px;
+		text-align: center;
+	}
+
+	.viewclients tr:nth-child(even) {
+		background-color: #e6e6e6;
+
+	}
+
+	.viewclients tr:hover {
+		background-color: #d6e4f0;
+	}
+
+	.style13 {
+		background: whitesmoke;
+		color: rgb(34, 76, 112);
+
+	}
+</style>
+
+<body>
+	<div class="container-fluid">
+		<div class="container">
+
+			<div class="row">
+				<div class="col-md-5">
+					<form role="form" method="POST">
+						{% csrf_token %}
+						<fieldset>
+							<p class="text-uppercase pull-center style1">VIEW ALL REMOTE USERS !!! </p>
+							<div class="viewclients">
+								<table>
+									<tr>
+										<th>USER NAME</th>
+										<th>EMAIL</th>
+										<th>Mob No</th>
+										<th>Country</th>
+										<th>State</th>
+										<th>City</th>
+									</tr>
+									<tr>
+										{% for o in objects %}
+										<td><span class="style13">{{o.username}}</span>
+										</td>
+										<td><span class="style13">{{o.email}}</span></td>
+										<td><span class="style13">{{o.phoneno}}</span>
+										</td>
+										<td><span class="style13">{{o.country}}</span></td>
+										<td><span class="style13">{{o.state}}</span></td>
+										<td><span class="style13">{{o.city}}</span>
+										</td>
+									</tr>
+									{% endfor %}
+								</table>
+
+							</div>
+						</fieldset>
+					</form>
+				</div>
+
+				<div class="col-md-2">
+					<!-------null------>
+				</div>
+			</div>
+		</div>
+	</div>
+	{% endblock %}

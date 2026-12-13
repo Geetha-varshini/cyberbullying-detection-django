@@ -1,0 +1,114 @@
+```html
+{% extends 'RUser/design.html' %}
+{% block userblock %}
+
+<link href="https://fonts.googleapis.com/css?family=Righteous" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Fredoka+One" rel="stylesheet">
+
+<style>
+  .container-fluid {
+    padding: 40px;
+  }
+
+  .predict-card {
+    background-color: rgb(34, 76, 112);
+    width: 70%;
+    height: auto;
+    margin: auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    color: white;
+  }
+
+  .predict-card:hover {
+    box-shadow: 0px 8px 20px white;
+    transition: 0.3s;
+  }
+
+  .title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 30px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .form-control {
+    margin-bottom: 15px;
+  }
+
+  .result-box {
+    background-color: white;
+    color: rgb(27, 40, 81);
+    font-size: 20px;
+    font-family: fantasy;
+    text-align: center;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+  }
+
+  textarea {
+    width: 100%;
+    height: 150px;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+  }
+
+  .predict-btn {
+    padding: 10px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 30px;
+    border: none;
+    background: white;
+    color: rgb(34, 76, 112);
+    cursor: pointer;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3);
+    transition: 0.3s;
+
+    display: block;
+    margin: 20px auto;
+    /* centers button */
+  }
+
+  .predict-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.5);
+  }
+
+  .predict-btn:active {
+    transform: scale(0.95);
+  }
+</style>
+
+<div class="container-fluid">
+
+  <div class="predict-card">
+
+    <h3 class="title">Finding of Cyberbullying Type</h3>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <label>Enter Your Tweet Message Here</label>
+
+      <textarea name="keyword" placeholder="Type tweet text here..." required></textarea>
+
+      <div class="text-center mt-3">
+        <input type="submit" name="submit" class="btn btn-primary btn-md predict-btn" value="PREDICT">
+      </div>
+
+    </form>
+
+    <div class="result-box">
+      Cyber Bullying Prediction Type → {{objs}}
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}
+```
